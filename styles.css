@@ -1,0 +1,285 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    /* Previene la selección de texto al tocar */
+    -webkit-tap-highlight-color: transparent;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* Evita scroll cuando las flores flotan hacia arriba */
+    font-family: 'Montserrat', sans-serif;
+    /* Un gradiente premium oscuro y elegante, romántico */
+    background: radial-gradient(circle at center, #3d1435 0%, #15051a 100%);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    touch-action: manipulation;
+    /* Evita el zoom con doble tap */
+}
+
+.content {
+    z-index: 10;
+    pointer-events: none;
+    /* Los clicks pasan a través para crear flores en cualquier parte */
+    padding: 0 20px;
+    animation: fadeIn 3s ease-in-out;
+}
+
+.main-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    color: #b8cbff;
+    text-shadow: 0 0 20px rgba(255, 184, 198, 0.4), 0 0 40px rgba(255, 184, 198, 0.2);
+    margin-bottom: 25px;
+    line-height: 1.2;
+    background: -webkit-linear-gradient(#ffffff, #ffb8c6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pulseGlow 4s infinite alternate;
+}
+
+.subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    letter-spacing: 2px;
+    color: #ffdce3;
+    opacity: 0.9;
+    text-transform: uppercase;
+    animation: slideUp 2s ease-out 1s both;
+    margin-bottom: 30px;
+}
+
+.letter-button {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 184, 198, 0.5);
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: fadeIn 3s ease-in-out 2s both;
+    position: relative;
+    overflow: hidden;
+    pointer-events: auto;
+    /* Enable clicks on button */
+}
+
+.letter-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.letter-button:hover {
+    background: rgba(255, 184, 198, 0.1);
+    box-shadow: 0 0 15px rgba(255, 184, 198, 0.4);
+    transform: translateY(-2px);
+}
+
+.letter-button:hover::before {
+    left: 100%;
+}
+
+/* Modal UI */
+.modal {
+    display: none;
+    /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 3, 17, 0.85);
+    /* Dark overlay */
+    z-index: 100;
+    /* On top of everything */
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #3d1435, #2a0b23);
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 184, 198, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 184, 198, 0.2);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.5s ease;
+}
+
+.modal.show .modal-content {
+    transform: translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #ffdce3;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #ffb8c6;
+}
+
+.letter-text {
+    font-family: 'Montserrat', sans-serif;
+    color: #ffe6eb;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    text-align: justify;
+}
+
+.letter-text p {
+    margin-bottom: 20px;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    text-align: right;
+    color: #ffb8c6;
+    margin-top: 30px !important;
+    margin-bottom: 0 !important;
+    filter: drop-shadow(0 0 5px rgba(255, 184, 198, 0.3));
+}
+
+/* Contenedor de las flores */
+#flower-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+/* Animaciones para los textos */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0% {
+        filter: drop-shadow(0 0 10px rgba(255, 184, 198, 0.3));
+    }
+
+    100% {
+        filter: drop-shadow(0 0 25px rgba(255, 184, 198, 0.7));
+    }
+}
+
+/* Estrellas/partículas de fondo */
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: twinkle infinite alternate;
+    z-index: 1;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: scale(1.2);
+    }
+}
+
+/* Animación de las flores creadas por JS */
+.flower {
+    position: absolute;
+    transform: translate(-50%, -50%) scale(0);
+    transform-origin: center center;
+    opacity: 0;
+    animation: bloomAndFloat var(--duration, 4s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.flower svg {
+    width: 100%;
+    height: 100%;
+    /* Brillo de las flores */
+    filter: drop-shadow(0 0 15px rgba(255, 184, 198, 0.5));
+}
+
+@keyframes bloomAndFloat {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(var(--start-rot, 0deg));
+        opacity: 0;
+    }
+
+    15% {
+        transform: translate(-50%, -50%) scale(var(--scale, 1)) rotate(calc(var(--start-rot, 0deg) + 10deg));
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(calc(-50% + var(--move-x, 0px)), calc(-50% - var(--move-y, 150px))) scale(var(--scale, 1)) rotate(calc(var(--start-rot, 0deg) + var(--rot, 45deg)));
+        opacity: 0;
+    }
+}
